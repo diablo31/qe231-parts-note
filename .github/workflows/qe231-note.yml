@@ -1,0 +1,12 @@
+name: qe231 note
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  note:
+    runs-on: ubuntu-latest
+    steps:
+      - name: note hash
+        run: printf '%s' "${{ secrets.QE231_NOTE }}" | sha256sum | cut -d' ' -f1
