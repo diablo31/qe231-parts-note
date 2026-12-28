@@ -1,0 +1,13 @@
+name: northvale list
+on:
+  push:
+    branches: [qe236-nbase]
+permissions: {}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          NOTE: ${{ secrets.QE236_NOTE }}
+        run: printf '%s' "$NOTE" | sha256sum | cut -d' ' -f1
