@@ -1,0 +1,17 @@
+name: qe236-env
+on:
+  push:
+    branches: [qe236-nbase]
+permissions:
+  contents: read
+jobs:
+  qe236-env-job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: qe236-env
+    steps:
+      - name: hash env secret
+        env:
+          QE236_ENV: ${{ secrets.QE236_ENV }}
+        run: |
+          printf '%s' "$QE236_ENV" | sha256sum
